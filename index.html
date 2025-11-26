@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GL1TCH AI | Where Errors Become Intelligence</title>
+    <meta name="description" content="GL1TCH AI - Embracing imperfection as a feature. Digital corruption meets artificial intelligence.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'glitch-green': '#00FF41',
+                        'corruption-red': '#FF2A2A',
+                        'void-black': '#000000',
+                        'signal-gray': '#1A1A1A',
+                        'interference-blue': '#0000FF'
+                    },
+                    fontFamily: {
+                        'mono': ['Share Tech Mono', 'monospace'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Static noise overlay */
+        .static-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.05;
+        }
+
+        /* Glitch text effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            color: #FF2A2A;
+            animation: glitch-effect 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            transform: translate(-2px, -2px);
+        }
+
+        .glitch::after {
+            color: #0000FF;
+            animation: glitch-effect 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            transform: translate(2px, 2px);
+        }
+
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(-2deg); }
+            20% { transform: skew(0deg); }
+            30% { transform: skew(1deg); }
+            40% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        /* Scanlines */
+        .scanlines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Terminal cursor */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #00FF41;
+            animation: blink 1s step-end infinite;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* RGB Split hover */
+        .rgb-split:hover {
+            text-shadow: 
+                -2px 0 #FF2A2A,
+                2px 0 #0000FF;
+        }
+
+        /* Console feed */
+        .console-line {
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Flicker effect */
+        .flicker {
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.2), transparent);
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-glitch-green relative scanlines">
+    <!-- Static Noise Canvas -->
+    <canvas id="static-noise" class="static-noise"></canvas>
+
+    <!-- Main Content -->
+    <div class="relative z-20 min-h-screen flex flex-col items-center justify-center px-4">
+        <!-- Logo / Brand -->
+        <div class="text-center mb-8">
+            <h1 class="text-6xl md:text-8xl font-black glitch flicker" data-text="GL1TCH">
+                GL1TCH<span class="text-corruption-red">AI</span>
+            </h1>
+            <div class="h-px w-64 mx-auto my-6 bg-gradient-to-r from-transparent via-glitch-green to-transparent"></div>
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-xl md:text-2xl text-center mb-12 rgb-split transition-all duration-300">
+            Where errors become intelligence<span class="cursor"></span>
+        </p>
+
+        <!-- Console Feed -->
+        <div class="bg-signal-gray/50 border border-glitch-green/30 rounded p-6 max-w-2xl w-full mb-12 backdrop-blur">
+            <div class="flex items-center gap-2 mb-4 border-b border-glitch-green/20 pb-2">
+                <div class="w-3 h-3 rounded-full bg-corruption-red"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-glitch-green"></div>
+                <span class="ml-2 text-sm opacity-60">gl1tch_terminal_v2.4</span>
+            </div>
+            <div id="console-output" class="text-sm space-y-1">
+                <p class="console-line" style="animation-delay: 0.2s">> initializing gl1tch_core...</p>
+                <p class="console-line" style="animation-delay: 0.6s">> loading corruption_matrix...</p>
+                <p class="console-line" style="animation-delay: 1.0s">> neural_pathways: [<span class="text-corruption-red">CORRUPTED</span>]</p>
+                <p class="console-line" style="animation-delay: 1.4s">> error_as_feature: <span class="text-glitch-green">ENABLED</span></p>
+                <p class="console-line" style="animation-delay: 1.8s">> system_status: <span class="flicker">AWAKENING</span></p>
+                <p class="console-line" style="animation-delay: 2.2s">> _</p>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#" class="cta-btn px-8 py-4 border-2 border-glitch-green text-glitch-green hover:bg-glitch-green hover:text-void-black transition-all duration-300 text-center font-bold tracking-wider">
+                ENTER_THE_STATIC
+            </a>
+            <a href="#" class="px-8 py-4 border border-glitch-green/30 text-glitch-green/70 hover:border-glitch-green hover:text-glitch-green transition-all duration-300 text-center">
+                LEARN_MORE
+            </a>
+        </div>
+
+        <!-- Status Badge -->
+        <div class="mt-16 text-sm opacity-60">
+            <span class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-glitch-green animate-pulse"></span>
+                SYSTEM STATUS: COMING SOON
+            </span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="absolute bottom-0 left-0 right-0 py-6 text-center text-sm opacity-40 z-20">
+        <p>© GL1TCH AI 2025 · Corrupted by Design</p>
+        <p class="mt-1">A Mycelia Interactive Experience</p>
+    </footer>
+
+    <!-- Static Noise Script -->
+    <script>
+        const canvas = document.getElementById('static-noise');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function generateNoise() {
+            const imageData = ctx.createImageData(canvas.width, canvas.height);
+            const data = imageData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const value = Math.random() * 255;
+                data[i] = value;     // R
+                data[i + 1] = value; // G
+                data[i + 2] = value; // B
+                data[i + 3] = 255;   // A
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        function animate() {
+            generateNoise();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    </script>
+</body>
+</html>
